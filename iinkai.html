@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>さかき会 法定研修・委員会 業務分担票 2026年度</title>
+<style>
+  @page { size: A3 landscape; margin: 7mm; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+  body { font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif; font-size:8px; background:#f1f5f9; color:#1a1a1a; }
+  @media print {
+    .toolbar,.edit-bar { display:none; }
+    body { background:#fff; }
+    .sheet { padding:0; box-shadow:none; margin:0; }
+    .modal-overlay { display:none !important; }
+  }
+
+  /* ── ツールバー ── */
+  .toolbar { background:#1a2a4a; color:#fff; padding:7px 16px; display:flex; align-items:center; gap:10px; position:sticky; top:0; z-index:100; }
+  .toolbar h1 { font-size:12px; font-weight:700; flex:1; }
+  .toolbar h1 span { font-size:9px; opacity:.7; margin-left:8px; }
+  .tbtn { padding:4px 11px; border-radius:4px; border:none; cursor:pointer; font-size:10px; font-weight:600; font-family:inherit; }
+  .t-save  { background:#22c55e; color:#fff; }
+  .t-print { background:#fff; color:#1a2a4a; }
+  .t-reset { background:#ef4444; color:#fff; }
+  .t-edit  { background:#f59e0b; color:#fff; }
+
+  /* ── 編集バー ── */
+  .edit-bar { background:#fef3c7; border-bottom:2px solid #f59e0b; padding:6px 16px; display:none; gap:8px; align-items:center; flex-wrap:wrap; font-size:11px; color:#78350f; }
+  .edit-bar.open { display:flex; }
+  .edit-bar strong { margin-right:4px; }
+  .ebtn { padding:3px 10px; border-radius:4px; border:1px solid #f59e0b; cursor:pointer; font-size:10px; font-weight:600; font-family:inherit; background:#fff; color:#78350f; }
+  .ebtn:hover { background:#fef3c7; }
+  .ebtn.danger { border-color:#ef4444; color:#ef4444; }
+  .ebtn.primary { background:#1a2a4a; color:#fff; border-color:#1a2a4a; }
+
+  /* ── シート ── */
+  .sheet { background:#fff; padding:5mm 6mm; margin:10px; box-shadow:0 2px 8px rgba(0,0,0,.1); }
+  .page-title { text-align:center; font-size:14px; font-weight:700; letter-spacing:.1em; color:#1a2a4a; border-bottom:2.5px solid #1a2a4a; padding-bottom:3px; margin-bottom:3mm; }
+  .page-title span { font-size:9px; font-weight:400; color:#555; margin-left:12px; }
+  .legend { display:flex; gap:9px; justify-content:flex-end; align-items:center; margin-bottom:2.5mm; font-size:7px; flex-wrap:wrap; }
+  .lbadge { display:inline-block; padding:1px 5px; border-radius:3px; font-size:6.5px; font-weight:700; }
+  .lb-cho  { background:#1a2a4a; color:#fff; }
+  .lb-res  { background:#4b5563; color:#fff; }
+  .lb-mng  { background:#7c2d12; color:#fff; }
+  .lb-in   { background:#bfdbfe; color:#1e3a8a; border:1px solid #93c5fd; }
+  .lb-tan  { background:#e0e7ff; color:#3730a3; border:1px solid #a5b4fc; }
+  .lb-ref  { background:#6ee7b7; color:#064e3b; border:1px solid #34d399; }
+  .lb-plan { background:#1a2a4a; color:#fff; }
+  .lb-sub  { background:#bfdbfe; color:#1e3a8a; border:1px solid #93c5fd; }
+  .lb-all  { background:#fde68a; color:#78350f; border:1px solid #f59e0b; }
+
+  /* ── テーブル ── */
+  table { width:100%; border-collapse:collapse; font-size:7px; table-layout:fixed; }
+  thead tr.h1 th { background:#1a2a4a; color:#fff; padding:4px 3px; font-size:7px; font-weight:700; text-align:center; border:1px solid #2d3f5a; white-space:nowrap; }
+  thead tr.h2 th { padding:2px 2px; font-size:6px; font-weight:600; text-align:center; border:1px solid #94a3b8; white-space:nowrap; vertical-align:middle; line-height:1.3; }
+  .fac-honbu   { background:#e2e8f0; color:#1e3a5f; }
+  .fac-company { background:#dbeafe; color:#1e3a8a; }
+  .fac-farm    { background:#bbf7d0; color:#065f46; }
+  .fac-home    { background:#ede9fe; color:#4c1d95; }
+  .fac-asobo   { background:#ffedd5; color:#7c2d12; }
+  .fac-pocket  { background:#e0f2fe; color:#0c4a6e; }
+
+  tbody tr.sec td { background:#0f172a !important; color:#fff !important; font-weight:700; font-size:8px; text-align:left !important; padding:3px 6px; border:1px solid #1e293b; }
+  tbody tr.sec td .sec-edit-btn { display:none; float:right; background:rgba(255,255,255,.15); color:#fff; border:none; border-radius:3px; padding:1px 6px; font-size:9px; cursor:pointer; margin-left:6px; }
+  body.edit-mode tbody tr.sec td .sec-edit-btn { display:inline-block; }
+
+  tbody tr td { border:1px solid #cbd5e1; padding:2px 2px; vertical-align:middle; text-align:center; }
+  tbody tr.odd  td { background:#fff; }
+  tbody tr.even td { background:#f8fafc; }
+  tbody tr.edit-mode-row td { outline:2px dashed #f59e0b; outline-offset:-2px; }
+
+  .col-name { text-align:left !important; font-weight:700; font-size:7px; line-height:1.5; vertical-align:middle; position:relative; }
+  .col-freq { font-size:5.5px; color:#475569; line-height:1.6; }
+  .col-minus { font-size:5.5px; font-weight:700; }
+  .risk-cell { background:#fff1f2 !important; }
+  .ittai-badge { display:inline-block; font-size:5px; background:#f3e8ff; color:#7e22ce; border:1px solid #d8b4fe; border-radius:2px; padding:0 3px; }
+  .note-badge  { display:block; font-size:5px; color:#0369a1; font-weight:400; margin-top:1px; }
+
+  /* 行操作ボタン（編集モード時のみ表示） */
+  .row-ops { display:none; position:absolute; right:2px; top:50%; transform:translateY(-50%); gap:2px; }
+  body.edit-mode .row-ops { display:flex; }
+  .rop { width:16px; height:16px; border-radius:2px; border:none; cursor:pointer; font-size:9px; display:flex; align-items:center; justify-content:center; font-weight:700; }
+  .rop-up   { background:#e0f2fe; color:#0369a1; }
+  .rop-dn   { background:#e0f2fe; color:#0369a1; }
+  .rop-del  { background:#fee2e2; color:#dc2626; }
+  .rop-edit { background:#fef3c7; color:#92400e; }
+
+  /* ── セルバッジ ── */
+  .cell-click { cursor:pointer; transition:background .1s; }
+  .cell-click:hover { background:#eff6ff !important; }
+  .badge { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2px 3px; border-radius:3px; font-size:6px; font-weight:700; min-height:22px; line-height:1.3; }
+  .b-cho  { background:#1a2a4a; color:#fff; }
+  .b-res  { background:#4b5563; color:#fff; }
+  .b-mng  { background:#7c2d12; color:#fff; }
+  .b-in   { background:#bfdbfe; color:#1e3a8a; }
+  .b-tan  { background:#e0e7ff; color:#3730a3; }
+  .b-ref  { background:#6ee7b7; color:#064e3b; }
+  .b-plan { background:#1a2a4a; color:#fff; }
+  .b-sub  { background:#bfdbfe; color:#1e3a8a; }
+  .b-all  { background:#fde68a; color:#78350f; }
+  .b-none { color:#d1d5db; font-size:14px; display:flex; align-items:center; justify-content:center; min-height:22px; cursor:pointer; }
+  .b-dash { color:#d1d5db; font-size:8px; display:flex; align-items:center; justify-content:center; min-height:22px; }
+  .badge .names { font-size:5px; font-weight:400; margin-top:1px; line-height:1.3; text-align:center; }
+
+  /* ── モーダル共通 ── */
+  .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:200; align-items:center; justify-content:center; }
+  .modal-overlay.open { display:flex; }
+  .modal { background:#fff; border-radius:10px; padding:20px; box-shadow:0 8px 32px rgba(0,0,0,.2); }
+
+  /* 担当設定モーダル */
+  .modal-assign { min-width:340px; max-width:430px; }
+  .modal-assign h2 { font-size:12px; color:#1a2a4a; margin-bottom:4px; line-height:1.4; }
+  .modal-assign .sub { font-size:10px; color:#64748b; margin-bottom:12px; }
+  .modal-assign .role-label { font-size:10px; font-weight:600; color:#475569; margin-bottom:6px; }
+  .role-grid { display:grid; gap:7px; margin-bottom:12px; }
+  .role-grid.g5 { grid-template-columns:1fr 1fr 1fr 1fr 1fr; }
+  .role-grid.g4 { grid-template-columns:1fr 1fr 1fr 1fr; }
+  .role-grid.g3 { grid-template-columns:1fr 1fr 1fr; }
+  .role-grid.g2 { grid-template-columns:1fr 1fr; }
+  .role-btn { padding:8px 6px; border-radius:6px; border:2px solid transparent; font-size:10px; font-weight:700; cursor:pointer; font-family:inherit; transition:transform .1s; text-align:center; }
+  .role-btn:hover { transform:scale(1.03); }
+  .role-btn.active { outline:3px solid #f59e0b; }
+  .r-cho  { background:#1a2a4a; color:#fff; }
+  .r-res  { background:#4b5563; color:#fff; border-color:#6b7280; }
+  .r-mng  { background:#7c2d12; color:#fff; border-color:#b45309; }
+  .r-in   { background:#bfdbfe; color:#1e3a8a; border-color:#93c5fd; }
+  .r-tan  { background:#e0e7ff; color:#3730a3; border-color:#a5b4fc; }
+  .r-ref  { background:#6ee7b7; color:#064e3b; border-color:#34d399; }
+  .r-plan { background:#1a2a4a; color:#fff; }
+  .r-sub  { background:#bfdbfe; color:#1e3a8a; border-color:#93c5fd; }
+  .r-all  { background:#fde68a; color:#78350f; border-color:#f59e0b; }
+  .r-none { background:#f1f5f9; color:#94a3b8; border-color:#e2e8f0; }
+  .staff-sect h3 { font-size:10px; color:#475569; margin-bottom:5px; font-weight:600; }
+  .staff-grid { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:12px; }
+  .staff-btn { padding:4px 9px; border-radius:4px; border:1px solid #e2e8f0; background:#f8fafc; font-size:10px; cursor:pointer; font-family:inherit; }
+  .staff-btn:hover { background:#dbeafe; }
+  .staff-btn.selected { background:#1a2a4a; color:#fff; }
+  .modal-actions { display:flex; gap:7px; justify-content:flex-end; }
+  .modal-actions button { padding:7px 14px; border-radius:5px; border:none; font-size:11px; font-weight:600; cursor:pointer; font-family:inherit; }
+  .btn-cancel { background:#f1f5f9; color:#475569; }
+  .btn-ok     { background:#1a2a4a; color:#fff; }
+  .btn-clear  { background:#fee2e2; color:#dc2626; }
+
+  /* 行編集モーダル */
+  .modal-row { min-width:400px; max-width:500px; }
+  .modal-row h2 { font-size:13px; color:#1a2a4a; margin-bottom:14px; }
+  .form-group { margin-bottom:12px; }
+  .form-group label { display:block; font-size:10px; color:#475569; font-weight:600; margin-bottom:4px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width:100%; padding:7px 10px; border:1px solid #e2e8f0; border-radius:6px;
+    font-size:11px; font-family:inherit; color:#1a1a1a;
+  }
+  .form-group textarea { resize:vertical; min-height:52px; }
+  .form-check { display:flex; align-items:center; gap:6px; margin-bottom:6px; font-size:11px; }
+  .form-check input { width:auto; }
+  .type-toggle { display:flex; gap:6px; margin-bottom:4px; }
+  .type-btn { flex:1; padding:6px; border-radius:5px; border:1px solid #e2e8f0; background:#f8fafc; font-size:10px; font-weight:600; cursor:pointer; font-family:inherit; text-align:center; }
+  .type-btn.active { background:#1a2a4a; color:#fff; border-color:#1a2a4a; }
+
+  .footer { margin-top:3mm; font-size:6px; color:#64748b; border-top:1px solid #e2e8f0; padding-top:2mm; display:flex; justify-content:space-between; gap:12px; }
+  .notes span { display:block; line-height:1.8; }
+</style>
+</head>
+<body>
+
+<!-- ツールバー -->
+<div class="toolbar">
+  <h1>さかき会 法定研修・委員会 業務分担票 <span>2026年度</span></h1>
+  <button class="tbtn t-edit"  onclick="toggleEditMode()">✏️ 編集モード</button>
+  <button class="tbtn t-save"  onclick="saveData()">💾 保存</button>
+  <button class="tbtn t-print" onclick="window.print()">🖨 印刷</button>
+  <button class="tbtn t-reset" onclick="resetAll()">↺ リセット</button>
+</div>
+
+<!-- 編集バー -->
+<div class="edit-bar" id="edit-bar">
+  <strong>✏️ 編集モード ON</strong>
+  <span>行タイトルをクリックで編集 ／ 右端のボタンで削除・並び替え</span>
+  <button class="ebtn primary" onclick="openAddRow('ic')">＋ 委員会を追加</button>
+  <button class="ebtn primary" onclick="openAddRow('kr')">＋ 研修・訓練を追加</button>
+  <button class="ebtn primary" onclick="openAddRow('sec')">＋ セクション見出しを追加</button>
+  <button class="ebtn danger"  onclick="toggleEditMode()">✕ 編集モード終了</button>
+</div>
+
+<!-- 担当設定モーダル -->
+<div class="modal-overlay" id="modal-assign">
+  <div class="modal modal-assign">
+    <h2 id="ma-title"></h2>
+    <div class="sub" id="ma-sub"></div>
+    <div class="role-label" id="ma-role-label"></div>
+    <div class="role-grid" id="ma-role-grid"></div>
+    <div class="staff-sect">
+      <h3>担当者名（複数選択可・任意）</h3>
+      <div class="staff-grid" id="ma-staff-grid"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-clear"  onclick="clearCell()">クリア</button>
+      <button class="btn-cancel" onclick="closeAssign()">キャンセル</button>
+      <button class="btn-ok"     onclick="applyAssign()">決定</button>
+    </div>
+  </div>
+</div>
+
+<!-- 行編集モーダル -->
+<div class="modal-overlay" id="modal-row">
+  <div class="modal modal-row">
+    <h2 id="mr-title">行を編集</h2>
+    <div class="form-group">
+      <label>区分タイプ</label>
+      <div class="type-toggle">
+        <button class="type-btn" id="tt-ic"  onclick="setRowType('ic')">委員会</button>
+        <button class="type-btn" id="tt-kr"  onclick="setRowType('kr')">研修・訓練</button>
+        <button class="type-btn" id="tt-sec" onclick="setRowType('sec')">セクション見出し</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>名称（改行で折り返し）</label>
+      <textarea id="mr-label" rows="2"></textarea>
+    </div>
+    <div id="mr-detail">
+      <div class="form-group">
+        <label>開催頻度</label>
+        <input type="text" id="mr-freq" placeholder="例：年1回以上">
+      </div>
+      <div class="form-group">
+        <label>未実施減算</label>
+        <input type="text" id="mr-reduce" placeholder="例：🔴 1%減算（空白なら表示なし）">
+      </div>
+      <div class="form-group">
+        <div class="form-check"><input type="checkbox" id="mr-risk"><label for="mr-risk">減算リスク（行を赤背景に）</label></div>
+        <div class="form-check"><input type="checkbox" id="mr-ittai"><label for="mr-ittai">一体開催可バッジを表示</label></div>
+      </div>
+      <div class="form-group">
+        <label>補足注記（行タイトル下に小文字で表示）</label>
+        <input type="text" id="mr-note" placeholder="例：各事業所長＝虐待防止担当者（必置）">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeRowModal()">キャンセル</button>
+      <button class="btn-ok"     onclick="applyRowModal()">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet">
+<div class="page-title">
+  社会福祉法人さかき会　法定研修・委員会 業務分担票
+  <span>2026年度（令和8年度）　※障害福祉サービス事業所等運営基準に基づく</span>
+</div>
+<div class="legend">
+  <span style="font-size:7px;color:#64748b;">▼ セルをクリックして担当を設定</span>
+  <span style="font-size:7px;color:#475569;">【委員会】</span>
+  <span class="lbadge lb-cho">委員長</span><span class="lbadge lb-res">責任者</span><span class="lbadge lb-mng">防止MG</span><span class="lbadge lb-in">委員</span><span class="lbadge lb-tan">担当</span><span class="lbadge lb-ref">関係</span>
+  <span style="font-size:6.5px;color:#64748b;">※役割は複数選択可</span>
+  <span style="font-size:7px;color:#475569;margin-left:4px;">【研修・訓練】</span>
+  <span class="lbadge lb-plan">企画・運営</span><span class="lbadge lb-sub">補助</span><span class="lbadge lb-all">全員受講</span>
+  <span style="font-size:6.5px;color:#dc2626;font-weight:700;margin-left:4px;">🔴=未実施減算</span>
+</div>
+<table>
+  <thead>
+    <tr class="h1">
+      <th rowspan="2" style="width:92px;">区分</th>
+      <th rowspan="2" style="width:46px;">頻度</th>
+      <th rowspan="2" style="width:28px;">減算</th>
+      <th colspan="2" class="fac-honbu">法人本部</th>
+      <th colspan="2" class="fac-company">みらいコンパニー</th>
+      <th colspan="2" class="fac-farm">みらいファーム</th>
+      <th colspan="1" class="fac-home">みらいホーム</th>
+      <th colspan="2" class="fac-asobo">あそぼ</th>
+      <th colspan="2" class="fac-pocket">ぽけっとはうす</th>
+    </tr>
+    <tr class="h2">
+      <th class="fac-honbu" style="width:48px;">横内 幹<br>運営本部長</th>
+      <th class="fac-honbu" style="width:44px;">田中 智美<br>総務部長</th>
+      <th class="fac-company" style="width:46px;">八巻 光太郎<br>施設長</th>
+      <th class="fac-company" style="width:40px;">担当職員<br>（正規）</th>
+      <th class="fac-farm" style="width:42px;">窪川 知也<br>事業所長</th>
+      <th class="fac-farm" style="width:40px;">担当職員<br>（正規）</th>
+      <th class="fac-home" style="width:42px;">窪川 知也<br>事業所長(兼)</th>
+      <th class="fac-asobo" style="width:42px;">北條 聖<br>事業所長</th>
+      <th class="fac-asobo" style="width:40px;">担当職員<br>（正規）</th>
+      <th class="fac-pocket" style="width:44px;">中村 由佳里<br>事業所長</th>
+      <th class="fac-pocket" style="width:38px;">担当職員<br>（正規）</th>
+    </tr>
+  </thead>
+  <tbody id="tbody"></tbody>
+</table>
+<div class="footer">
+  <div class="notes">
+    <span>※ 虐待防止担当者は各事業所に必置。各事業所長が兼任可。苦情受付担当者との兼務も可（法令上の禁止規定なし）。第三者委員は外部者（中立性確保のため内部職員不可）。</span>
+    <span>※ 虐待防止・身体拘束適正化は一体開催可（法人単位可）。感染症委員会は通所・入所系につき3か月に1回以上（年4回）。</span>
+    <span>※ 研修・訓練の全員受講/参加は正規・契約職員を含む全職員対象。保存ボタンでブラウザに保持（次回開いても残ります）。</span>
+  </div>
+  <div style="text-align:right;line-height:1.8;white-space:nowrap;">
+    <div>社会福祉法人さかき会</div>
+    <div>2026年4月1日策定</div>
+  </div>
+</div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════
+   職員マスタ
+═══════════════════════════════════════ */
+var STAFF = {
+  "honbu-kan":    ["横内 幹"],
+  "honbu-tanaka": ["田中 智美"],
+  "co-mgr":  ["八巻 光太郎"],
+  "co-sei":  ["朝倉 岳史","市川 恵理","櫻田 泰崇","塩田 直輝","中込 一輝","山本 舞","武井 一憲","深澤 美智子","宮崎 裕紀"],
+  "co-uketsuke": ["朝倉 岳史","市川 恵理","櫻田 泰崇","塩田 直輝","中込 一輝","山本 舞","武井 一憲","深澤 美智子","宮崎 裕紀"],
+  "fa-mgr":  ["窪川 知也"],
+  "fa-sei":  ["土橋 みゆき","望月 大輔","望月 真美","田中 裕紀","若林 正宏"],
+  "fa-uketsuke": ["土橋 みゆき","望月 大輔","望月 真美","田中 裕紀","若林 正宏"],
+  "ho-mgr":  ["窪川 知也"],
+  "ho-uketsuke": ["石川 春子","川手 藤枝","中込 千恵"],
+  "as-mgr":  ["北條 聖"],
+  "as-sei":  ["小松 美樹","久松 優香"],
+  "as-uketsuke": ["小松 美樹","久松 優香"],
+  "po-mgr":  ["中村 由佳里"],
+  "po-sei":  ["曽田 美穂"],
+  "po-uketsuke": ["曽田 美穂"]
+};
+var ALL_COLS = ["honbu-kan","honbu-tanaka","co-mgr","co-sei","fa-mgr","fa-sei","ho-mgr","as-mgr","as-sei","po-mgr","po-sei"];
+var COL_LABEL = {
+  "honbu-kan":"横内 幹（運営本部長）","honbu-tanaka":"田中 智美（総務部長）",
+  "co-mgr":"八巻 光太郎（施設長）","co-sei":"コンパニー担当職員",
+  "fa-mgr":"窪川 知也（ファーム事業所長）","fa-sei":"ファーム担当職員",
+  "ho-mgr":"窪川 知也（ホーム事業所長/兼）",
+  "as-mgr":"北條 聖（あそぼ事業所長）","as-sei":"あそぼ担当職員",
+  "po-mgr":"中村 由佳里（ぽけっとはうす事業所長）","po-sei":"ぽけっとはうす担当職員"
+};
+
+/* ═══════════════════════════════════════
+   行定義（デフォルト）
+═══════════════════════════════════════ */
+var DEFAULT_ROWS = [
+  {type:"sec", label:"【委員会】　▼ セルをクリックして委員長・委員を設定"},
+
+  {type:"ic", id:"ic-gyakutai", risk:true, ittai:true,
+   label:"虐待防止・身体拘束\n適正化委員会（一体可）",
+   freq:"年1回以上\n法人単位可", reduce:"🔴 1%減算",
+   note:"各事業所管理者＝虐待防止マネージャー（必置）　委員長は法人単位で選任"},
+
+  {type:"ic", id:"ic-kujou", risk:false, ittai:false,
+   label:"苦情解決委員会",
+   freq:"随時・\n適宜開催", reduce:"",
+   note:"苦情受付担当者＝虐待防止受付担当者として兼務可 / 苦情解決責任者（各事業所長）・第三者委員（外部必須）"},
+
+  {type:"ic", id:"ic-kansen", risk:false, ittai:false,
+   label:"感染症・食中毒\n対策委員会",
+   freq:"3か月に\n1回（年4回）", reduce:"", note:""},
+
+  {type:"ic", id:"ic-bcp", risk:true, ittai:false,
+   label:"BCP策定\n検討委員会",
+   freq:"年1回以上", reduce:"🔴 1%減算", note:""},
+
+  {type:"ic", id:"ic-koho", risk:false, ittai:false,
+   label:"広報委員会",
+   freq:"随時", reduce:"", note:""},
+
+  {type:"sec", label:"【法定研修】　▼ セルをクリックして企画・補助・全員を設定"},
+
+  {type:"kr", id:"kr-gyakutai", risk:true,
+   label:"虐待防止・身体拘束\n適正化研修（一体可）",
+   freq:"年1回以上", reduce:"🔴 1%減算", note:""},
+
+  {type:"kr", id:"kr-kansen", risk:false,
+   label:"感染症・食中毒\n予防研修",
+   freq:"年2回以上", reduce:"", note:""},
+
+  {type:"kr", id:"kr-bcp", risk:true,
+   label:"BCP研修\n（感染症・災害）",
+   freq:"年1回以上", reduce:"🔴 1%減算", note:""},
+
+  {type:"kr", id:"kr-kojin", risk:false,
+   label:"個人情報・\n守秘義務研修",
+   freq:"年1回以上", reduce:"", note:""},
+
+  {type:"kr", id:"kr-anzen", risk:false,
+   label:"安全計画・\n緊急時対応研修",
+   freq:"年1回以上", reduce:"", note:""},
+
+  {type:"sec", label:"【訓練】　▼ セルをクリックして企画・補助・全員を設定"},
+
+  {type:"kr", id:"kun-hinan", risk:false,
+   label:"避難訓練\n（消火・避難・通報）",
+   freq:"年2回以上", reduce:"", note:""},
+
+  {type:"kr", id:"kun-bcp", risk:true,
+   label:"BCP訓練\n（机上・実地）",
+   freq:"年1回以上", reduce:"🔴 1%減算", note:""},
+
+  {type:"kr", id:"kun-kansen", risk:false,
+   label:"感染症\n嘔吐物処理訓練",
+   freq:"年2回以上", reduce:"", note:""}
+];
+
+/* ═══════════════════════════════════════
+   状態
+═══════════════════════════════════════ */
+var rows  = [];  /* 行定義配列 */
+var state = {};  /* セル状態 */
+var editMode = false;
+var _assignCur = {};
+var _rowCur    = {idx:-1};
+var _rowType   = "ic";
+var _rowCounter = 1000;
+
+/* ═══════════════════════════════════════
+   バッジ生成
+═══════════════════════════════════════ */
+var ROLE_MAP = {
+  cho:  {cls:"b-cho",  label:"委員長"},
+  res:  {cls:"b-res",  label:"責任者"},
+  mng:  {cls:"b-mng",  label:"防止MG"},
+  "in": {cls:"b-in",   label:"委員"},
+  tan:  {cls:"b-tan",  label:"担当"},
+  ref:  {cls:"b-ref",  label:"関係"},
+  plan: {cls:"b-plan", label:"企画・運営"},
+  sub:  {cls:"b-sub",  label:"補助"},
+  all:  {cls:"b-all",  label:"全員受講"}
+};
+function badgeHTML(s) {
+  if (!s || (!s.roles || !s.roles.length) && !s.role) return '<div class="b-none">＋</div>';
+  /* 後方互換：旧形式(role単一)も表示 */
+  var roles = s.roles && s.roles.length ? s.roles : (s.role && s.role!=="none" ? [s.role] : []);
+  if (!roles.length) return '<div class="b-dash">—</div>';
+  var nm = s.names && s.names.length ? '<div class="names">'+s.names.join("・")+"</div>" : "";
+  var pills = roles.map(function(r){
+    var m = ROLE_MAP[r]; if(!m) return "";
+    return '<span style="display:inline-block;padding:1px 3px;border-radius:2px;font-size:5.5px;font-weight:700;margin:1px;" class="'+m.cls+'">'+m.label+"</span>";
+  }).join("");
+  return '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:22px;gap:1px;padding:2px;">'+pills+nm+"</div>";
+}
+function getState(rowId, col) {
+  if (!state[rowId]) state[rowId] = {};
+  if (!state[rowId][col]) state[rowId][col] = {roles:[], names:[]};
+  /* 後方互換 */
+  if (state[rowId][col].role && !state[rowId][col].roles) {
+    state[rowId][col].roles = state[rowId][col].role !== "none" ? [state[rowId][col].role] : [];
+  }
+  if (!state[rowId][col].roles) state[rowId][col].roles = [];
+  return state[rowId][col];
+}
+
+/* ═══════════════════════════════════════
+   テーブル描画
+═══════════════════════════════════════ */
+var _rowIdx = 0;
+function renderTable() {
+  var tbody = document.getElementById("tbody");
+  tbody.innerHTML = "";
+  _rowIdx = 0;
+  rows.forEach(function(row, i) {
+    var tr = document.createElement("tr");
+    if (row.type === "sec") {
+      tr.className = "sec";
+      tr.innerHTML = '<td colspan="14">'+row.label
+        +'<button class="sec-edit-btn" onclick="openEditRow('+i+')">編集</button></td>';
+      tbody.appendChild(tr); return;
+    }
+    tr.className = (_rowIdx%2===0)?"even":"odd";
+    _rowIdx++;
+
+    /* ラベル列 */
+    var lbl = row.label.replace(/\n/g,"<br>");
+    if (row.ittai) lbl += ' <span class="ittai-badge">一体</span>';
+    if (row.reduce) lbl += '<br><span style="font-size:5.5px;color:#dc2626;font-weight:700;">'+row.reduce+"</span>";
+    if (row.note)   lbl += '<span class="note-badge">📌 '+row.note+"</span>";
+    var td0 = document.createElement("td");
+    td0.className = "col-name"+(row.risk?" risk-cell":"");
+    td0.innerHTML = lbl
+      + '<div class="row-ops">'
+      + '<button class="rop rop-edit" title="編集" onclick="openEditRow('+i+')">✎</button>'
+      + '<button class="rop rop-up"   title="上へ" onclick="moveRow('+i+',-1)">▲</button>'
+      + '<button class="rop rop-dn"   title="下へ" onclick="moveRow('+i+',1)">▼</button>'
+      + '<button class="rop rop-del"  title="削除" onclick="deleteRow('+i+')">✕</button>'
+      + '</div>';
+    tr.appendChild(td0);
+
+    var td1 = document.createElement("td"); td1.className="col-freq"; td1.innerHTML=(row.freq||"").replace(/\n/g,"<br>"); tr.appendChild(td1);
+    var td2 = document.createElement("td"); td2.className="col-minus"; td2.style.color=row.reduce?"#dc2626":"#94a3b8"; td2.innerHTML=row.reduce||"—"; tr.appendChild(td2);
+
+    ALL_COLS.forEach(function(col) {
+      var td = document.createElement("td");
+      td.className = "cell-click";
+      td.innerHTML = badgeHTML(getState(row.id, col));
+      (function(r,c,el){ el.addEventListener("click", function(){ openAssign(r,c,el); }); })(row,col,td);
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+}
+
+/* ═══════════════════════════════════════
+   担当設定モーダル
+═══════════════════════════════════════ */
+var ROLES_IC = [
+  {id:"cho",  cls:"r-cho",  label:"委員長"},
+  {id:"res",  cls:"r-res",  label:"責任者"},
+  {id:"mng",  cls:"r-mng",  label:"防止MG\n（虐待防止マネージャー）"},
+  {id:"in",   cls:"r-in",   label:"委員"},
+  {id:"tan",  cls:"r-tan",  label:"担当"},
+  {id:"ref",  cls:"r-ref",  label:"関係・協力"},
+  {id:"none", cls:"r-none", label:"― 対象外 ―"}
+];
+var ROLES_KR = [
+  {id:"plan", cls:"r-plan", label:"企画・運営"},
+  {id:"sub",  cls:"r-sub",  label:"補助"},
+  {id:"all",  cls:"r-all",  label:"全員受講/参加"},
+  {id:"none", cls:"r-none", label:"― 対象外 ―"}
+];
+
+function openAssign(row, col, td) {
+  _assignCur = {row:row, col:col, td:td};
+  var s = getState(row.id, col);
+  /* 後方互換 */
+  _assignCur.roles = s.roles && s.roles.length ? s.roles.slice() : (s.role && s.role!=="none" ? [s.role] : []);
+  _assignCur.names = (s.names||[]).slice();
+  var isKR = (row.type==="kr");
+  document.getElementById("ma-title").textContent = row.label.replace(/\n/g," ");
+  document.getElementById("ma-sub").textContent   = COL_LABEL[col]+" の役割を設定（複数選択可）";
+  document.getElementById("ma-role-label").textContent = isKR?"【研修・訓練】役割（複数選択可）":"【委員会】役割（複数選択可）";
+  var rg = document.getElementById("ma-role-grid");
+  rg.innerHTML = ""; rg.className = "role-grid "+(isKR?"g3":"g3");
+  var roles = isKR?ROLES_KR:ROLES_IC;
+  roles.forEach(function(r){
+    var btn = document.createElement("button");
+    btn.id = "rb-"+r.id; btn.className = "role-btn "+r.cls;
+    var isActive = _assignCur.roles.indexOf(r.id)>=0;
+    if(r.id==="none") {
+      btn.style.gridColumn="span 3";
+      isActive = !_assignCur.roles.length;
+    }
+    if(isActive) btn.classList.add("active");
+    btn.innerHTML = r.label.replace(/\n/g,"<br>");
+    btn.onclick = function(){ setAssignRole(r.id, isKR); };
+    rg.appendChild(btn);
+  });
+  var sg = document.getElementById("ma-staff-grid"); sg.innerHTML="";
+  (STAFF[col]||[]).forEach(function(name){
+    var btn=document.createElement("button"); btn.className="staff-btn"+((_assignCur.names.indexOf(name)>=0)?" selected":""); btn.textContent=name;
+    btn.onclick=function(){toggleStaff(btn,name);}; sg.appendChild(btn);
+  });
+  document.getElementById("modal-assign").classList.add("open");
+}
+
+function setAssignRole(roleId, isKR) {
+  if(roleId==="none") {
+    _assignCur.roles=[];
+  } else {
+    var i=_assignCur.roles.indexOf(roleId);
+    if(i>=0) _assignCur.roles.splice(i,1);
+    else _assignCur.roles.push(roleId);
+  }
+  /* ボタン状態更新 */
+  var roles=isKR?ROLES_KR:ROLES_IC;
+  roles.forEach(function(r){
+    var btn=document.getElementById("rb-"+r.id); if(!btn) return;
+    btn.classList.remove("active");
+    if(r.id==="none" && !_assignCur.roles.length) btn.classList.add("active");
+    if(r.id!=="none" && _assignCur.roles.indexOf(r.id)>=0) btn.classList.add("active");
+  });
+}
+function toggleStaff(btn, name) {
+  var i=_assignCur.names.indexOf(name);
+  if(i>=0){_assignCur.names.splice(i,1);btn.classList.remove("selected");}
+  else    {_assignCur.names.push(name); btn.classList.add("selected");}
+}
+function applyAssign() {
+  var s=getState(_assignCur.row.id,_assignCur.col);
+  s.roles=_assignCur.roles.slice(); s.names=_assignCur.names.slice();
+  _assignCur.td.innerHTML=badgeHTML(s);
+  closeAssign(); saveData();
+}
+function clearCell() {
+  var s=getState(_assignCur.row.id,_assignCur.col); s.roles=[]; s.names=[];
+  _assignCur.td.innerHTML=badgeHTML(s); closeAssign(); saveData();
+}
+function closeAssign(){ document.getElementById("modal-assign").classList.remove("open"); }
+document.getElementById("modal-assign").addEventListener("click",function(e){ if(e.target===this) closeAssign(); });
+
+/* ═══════════════════════════════════════
+   行編集モーダル
+═══════════════════════════════════════ */
+function setRowType(t) {
+  _rowType = t;
+  ["ic","kr","sec"].forEach(function(x){ document.getElementById("tt-"+x).classList.remove("active"); });
+  document.getElementById("tt-"+t).classList.add("active");
+  document.getElementById("mr-detail").style.display = (t==="sec")?"none":"block";
+}
+function openAddRow(type) {
+  _rowCur = {idx:-1};
+  document.getElementById("mr-title").textContent = "行を追加";
+  document.getElementById("mr-label").value=""; document.getElementById("mr-freq").value="";
+  document.getElementById("mr-reduce").value=""; document.getElementById("mr-note").value="";
+  document.getElementById("mr-risk").checked=false; document.getElementById("mr-ittai").checked=false;
+  setRowType(type);
+  document.getElementById("modal-row").classList.add("open");
+}
+function openEditRow(idx) {
+  _rowCur = {idx:idx};
+  var r = rows[idx];
+  document.getElementById("mr-title").textContent = "行を編集";
+  document.getElementById("mr-label").value = r.label||"";
+  document.getElementById("mr-freq").value  = r.freq||"";
+  document.getElementById("mr-reduce").value= r.reduce||"";
+  document.getElementById("mr-note").value  = r.note||"";
+  document.getElementById("mr-risk").checked  = !!r.risk;
+  document.getElementById("mr-ittai").checked = !!r.ittai;
+  setRowType(r.type||"ic");
+  document.getElementById("modal-row").classList.add("open");
+}
+function applyRowModal() {
+  var label  = document.getElementById("mr-label").value.trim();
+  if(!label){alert("名称を入力してください");return;}
+  var freq   = document.getElementById("mr-freq").value.trim();
+  var reduce = document.getElementById("mr-reduce").value.trim();
+  var note   = document.getElementById("mr-note").value.trim();
+  var risk   = document.getElementById("mr-risk").checked;
+  var ittai  = document.getElementById("mr-ittai").checked;
+  var type   = _rowType;
+  if(_rowCur.idx<0) {
+    /* 追加 */
+    var newRow = {type:type, label:label, freq:freq, reduce:reduce, note:note, risk:risk, ittai:ittai, id:"custom_"+(++_rowCounter)};
+    rows.push(newRow);
+  } else {
+    /* 更新 */
+    var r = rows[_rowCur.idx];
+    r.type=type; r.label=label; r.freq=freq; r.reduce=reduce; r.note=note; r.risk=risk; r.ittai=ittai;
+  }
+  closeRowModal(); renderTable(); saveData();
+}
+function closeRowModal(){ document.getElementById("modal-row").classList.remove("open"); }
+document.getElementById("modal-row").addEventListener("click",function(e){ if(e.target===this) closeRowModal(); });
+
+function deleteRow(idx) {
+  if(!confirm("「"+rows[idx].label.replace(/\n/g," ")+"」を削除しますか？")) return;
+  rows.splice(idx,1); renderTable(); saveData();
+}
+function moveRow(idx, dir) {
+  var target = idx+dir;
+  if(target<0||target>=rows.length) return;
+  var tmp=rows[idx]; rows[idx]=rows[target]; rows[target]=tmp;
+  renderTable(); saveData();
+}
+
+/* ═══════════════════════════════════════
+   編集モード
+═══════════════════════════════════════ */
+function toggleEditMode() {
+  editMode = !editMode;
+  document.body.classList.toggle("edit-mode", editMode);
+  document.getElementById("edit-bar").classList.toggle("open", editMode);
+}
+
+/* ═══════════════════════════════════════
+   保存・読込・リセット
+═══════════════════════════════════════ */
+var SAVE_KEY = "sakakikai_v5";
+function saveData() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({rows:rows, state:state})); } catch(e){}
+}
+function loadData() {
+  try {
+    var d = localStorage.getItem(SAVE_KEY);
+    if(d) { var p=JSON.parse(d); rows=p.rows||DEFAULT_ROWS.slice(); state=p.state||{}; }
+    else  { rows=JSON.parse(JSON.stringify(DEFAULT_ROWS)); state={}; }
+  } catch(e) { rows=JSON.parse(JSON.stringify(DEFAULT_ROWS)); state={}; }
+}
+function resetAll() {
+  if(!confirm("全ての設定と行をリセットしますか？（カスタム行も削除されます）")) return;
+  rows=JSON.parse(JSON.stringify(DEFAULT_ROWS)); state={};
+  try{localStorage.removeItem(SAVE_KEY);}catch(e){}
+  renderTable();
+}
+
+loadData();
+renderTable();
+</script>
+</body>
+</html>
